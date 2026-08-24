@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "479373157780",
+    "project_id": "lumio-voice-chat",
+    "storage_bucket": "lumio-voice-chat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:479373157780:android:1c82b424436909a57e1b81",
+        "android_client_info": {
+          "package_name": "com.lumio.chat.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "479373157780-4n0mr552jmqt1htpa6locnee61eh4kjh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lumio.chat.app",
+            "certificate_hash": "2efcd0a57851ceb9cdc1f98399b779634b6a1fc4"
+          }
+        },
+        {
+          "client_id": "479373157780-v6ql82nivoc9j9itd1bou18kla8t2ite.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lumio.chat.app",
+            "certificate_hash": "65c094d2fce56f48b6088dc9937f9213a5d2d0f1"
+          }
+        },
+        {
+          "client_id": "479373157780-99vjuqlqa6lpv8prg63ouu9f7ouka1p8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwT_DUxiRqQ95TcMu4bbibz0twqUO7e4w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "479373157780-99vjuqlqa6lpv8prg63ouu9f7ouka1p8.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "479373157780-rv6kkpej6sodrf8qov6uspg18khvob9o.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.lumio.chat.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

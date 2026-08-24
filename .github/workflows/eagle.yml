@@ -1,0 +1,50 @@
+name: Flutter Build & Upload
+on:
+  workflow_dispatch:
+    inputs:
+      branches:
+        description: 'Select branches to build (comma-separated, e.g. tempo,eagle). Available branches: tempo, moon_lite, sophia-chat, dang_live_party, uv-live, vibe-life, eagle, new_jako_live_room, eagle_live_room, PK, pop_live, bigo_room, zivo_party, hosny'
+        required: true
+        default: 'eagle_live_room'
+      build_type:
+        description: 'Build type (apk/aab/both)'
+        required: true
+        default: 'apk'
+concurrency:
+  group: build-queue
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - name: Set up Flutter
+        run: |
+          flutter --version
+      - name: Build and Upload
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: /home/abdalla/gcp.json
+        run: |
+          cd /home/abdalla/Tempo-Live
+          PROD_BRANCHES="tempo moon_lite sophia-chat dang_live_party uv-live vibe-life pop_live bigo_room zivo_party"
+          for branch in $(echo ${{ inputs.branches }} | tr ',' ' '); do
+            DATE=$(date +%Y%m%d_%H%M%S)
+            echo "Building for branch: $branch"
+            /home/abdalla/hub.sh "$branch" "${{ inputs.build_type }}" "$PROD_BRANCHES"
+            # Upload
+            DEST="gs://rs-dbs-new/flutter-builds/$branch/$DATE"
+            echo "Uploading files to $DEST ..."
+            if [ -f build/app/outputs/flutter-apk/app-release.apk ]; then
+              gsutil -o "Credentials:gs_service_key_file=/home/abdalla/gcp.json" -o "GSUtil:default_project_id=dragon-chat-390215" cp build/app/outputs/flutter-apk/app-release.apk $DEST/${branch}.apk || true
+            fi
+            if [ -f build/app/outputs/bundle/release/app-release.aab ]; then
+              gsutil -o "Credentials:gs_service_key_file=/home/abdalla/gcp.json" -o "GSUtil:default_project_id=dragon-chat-390215" cp build/app/outputs/bundle/release/app-release.aab $DEST/${branch}.aab || true
+            fi
+            # Generate signed URLs
+            echo "Generating signed URLs valid for 1 day..."
+            if [ -f build/app/outputs/flutter-apk/app-release.apk ]; then
+              gsutil -o "Credentials:gs_service_key_file=/home/abdalla/gcp.json" -o "GSUtil:default_project_id=dragon-chat-390215" signurl -d 1d /home/abdalla/gcp.json $DEST/${branch}.apk || true  # Add '-r <region>' here if known, e.g., '-r us-central1'
+            fi
+            if [ -f build/app/outputs/bundle/release/app-release.aab ]; then
+              gsutil -o "Credentials:gs_service_key_file=/home/abdalla/gcp.json" -o "GSUtil:default_project_id=dragon-chat-390215" signurl -d 1d /home/abdalla/gcp.json $DEST/${branch}.aab || true  # Add '-r <region>' here if known, e.g., '-r us-central1'
+            fi
+          done

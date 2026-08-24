@@ -1,0 +1,124 @@
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:general/src/core/index.dart';
+import 'package:general/src/features/payment/data/model/coins_model.dart';
+import 'package:general/src/features/payment/presentation/view/in_app_purchases.dart';
+
+abstract class BasePaymentRemotelyDataSource {
+  Future<BaseResponse<List<PaymentGatewayModel>>> getCoins(String? type);
+  Future<BaseResponse<String>> googlePay(
+      {required String purchaseToken, required String productId});
+
+  Future<BaseResponse<String>> buyCoins(
+      {required String productId, required String method});
+
+  Future<BaseResponse<String>> redirectPaymentLink(String link);
+}
+
+class PaymentRemotelyDataSource extends BasePaymentRemotelyDataSource {
+  final DioFactory dioFactory;
+
+  PaymentRemotelyDataSource({required this.dioFactory});
+
+ @override
+  Future<BaseResponse<List<PaymentGatewayModel>>> getCoins(String? type) async {
+    final response = await dioFactory.get(
+      EndPoints.getCoins,
+      queryParameters: {if (type != null) 'type': type},
+    );
+
+    List<PaymentGatewayModel> data = (response.data['data'] as List<dynamic>)
+        .map((element) => PaymentGatewayModel.fromJson(element))
+        .toList();
+
+    PaymentGatewayModel? googlePay = data.firstWhere(
+      (item) => item.title == "google_pay",
+      orElse: () => const PaymentGatewayModel(),
+    );
+
+    Set<String> idSet = {};
+
+    if (googlePay.id != null) {
+      idSet = googlePay.coins?.map((coin) => coin.id.toString()).toSet() ?? {};
+    }
+
+    getGoogleAndAppleProducts(idSet)
+        .then((value) => di<PurchaseService>().result = value)
+        .catchError((error) {
+      Methods.printLog(
+          "⚠️ Ignored get_google_and_apple_products error: $error");
+    });
+
+    return BaseResponse.fromJson(
+      response.data,
+      fromJsonT: (json) => (json as List<dynamic>)
+          .map((element) => PaymentGatewayModel.fromJson(element))
+          .toList(),
+    );
+  }
+
+  @override
+  Future<BaseResponse<String>> googlePay({
+    required String purchaseToken,
+    required String productId,
+  }) async {
+    final response = await dioFactory.post(
+      EndPoints.googlePay,
+      data: {
+        "purchaseToken": purchaseToken,
+        "productId": productId,
+      },
+    );
+
+    return BaseResponse.fromJson(response.data,
+        fromJsonT: (json) => response.data['message'] ?? "");
+  }
+
+  Future<ProductDetailsResponse> getGoogleAndAppleProducts(
+      Set<String> productsId) async {
+    try {
+      ProductDetailsResponse response =
+          ProductDetailsResponse(productDetails: [], notFoundIDs: []);
+
+      final bool available =
+          await di<PurchaseService>().connection.isAvailable();
+      if (available) {
+        response = await di<PurchaseService>()
+            .connection
+            .queryProductDetails(productsId);
+        di<PurchaseService>().connection.purchaseStream.listen((detailsList) {
+          di<PurchaseService>().handlePurchaseUpdates(detailsList);
+        });
+      }
+      return response;
+    } on DioError catch (e) {
+      throw ArgumentError.value(e, 'error', 'get_googel_and_apple_products');
+    }
+  }
+
+  @override
+  Future<BaseResponse<String>> buyCoins(
+      {required String productId, required String method}) async {
+    final response = await dioFactory.post(
+      EndPoints.buyCoins,
+      data: {
+        // "pay_method": method,
+        "coin_id": productId,
+      },
+    );
+    return BaseResponse.fromJson(
+      response.data,
+      fromJsonT: (json) => json ?? "",
+    );
+  }
+
+  @override
+  Future<BaseResponse<String>> redirectPaymentLink(String link) async {
+    final response = await dioFactory.get(
+      link,
+    );
+    return BaseResponse.fromJson(
+      response.data,
+      fromJsonT: (json) => json ?? "",
+    );
+  }
+}

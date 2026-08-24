@@ -1,0 +1,353 @@
+# App name
+name: general
+
+# App description
+description: "General App from UTD Software Solutions Company."
+
+# Do not publish to pub.dev
+publish_to: "none"
+
+# Version and build number
+version: 1.0.0+1
+
+environment:
+  # Dart SDK version constraint
+  sdk: ">=3.4.3 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter # Core Flutter SDK
+
+  # iOS-style icons
+  cupertino_icons: ^1.0.6
+
+  # Responsive UI based on screen size
+  flutter_screenutil: ^5.9.3
+
+  # Functional programming utilities
+  dartz: ^0.10.1
+
+  # Localization support
+  flutter_localizations:
+    sdk: flutter
+  easy_localization: ^3.0.7
+
+  # Simplifies object equality comparison
+  equatable: ^2.0.7
+
+  # Dependency injection
+  get_it: ^7.7.0
+
+  # State management
+  flutter_bloc: ^9.1.1
+
+  # Pick images/videos from device
+  image_picker: ^1.2.0
+
+  # File and image cache manager
+  flutter_cache_manager: ^3.4.1
+
+  # Real-time communication with Pusher
+  pusher_channels_flutter: ^2.2.1
+  pusher_client_socket: ^0.0.3+1 # Alternative Pusher socket package
+
+  # Display SVG files
+  flutter_svg: ^2.0.9
+
+  # Skeleton loading effect
+  shimmer: ^3.0.0
+
+  # Local database
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # Phone input and validation
+  phone_form_field: ^10.0.4
+
+  # Custom splash screen
+  flutter_native_splash: ^2.4.1
+
+  # File picker
+  file_picker: ^8.1.2
+
+  # Firebase core setup
+  firebase_core: ^4.1.0
+
+  # Google sign-in
+  google_sign_in: ^6.2.1
+
+  # Huawei account sign-in
+  huawei_account: ^6.12.0+303
+
+  # Apple sign-in
+  sign_in_with_apple: ^6.1.3
+
+  # Device ID retriever
+  platform_device_id_plus: ^1.0.7
+
+  # Share content (text, files, links)
+  share_plus: ^10.1.3
+
+  # Play audio files
+  audioplayers: ^6.4.0
+
+  # Local notifications
+  flutter_local_notifications: ^18.0.1
+
+  # Reaction widget (like emojis, likes)
+  reaction_askany: ^0.1.2
+
+  # Play video files
+  video_player: ^2.10.0
+
+  # Send voice messages
+  voice_message_package: ^2.2.1
+
+  # Local storage (key-value)
+  shared_preferences: ^2.3.2
+
+  # Animated icons
+  animated_icon: ^0.0.6
+
+  # Handle permissions (camera, mic, etc.)
+  permission_handler: ^11.3.1
+
+  # Generate video thumbnails
+  video_thumbnail: ^0.5.6
+
+  # Transparent placeholder image
+  transparent_image: ^2.0.1
+
+  # Lottie animations
+  lottie:
+
+  # Circular percentage indicators
+  percent_indicator: ^4.2.4
+
+  # Zego live streaming engine
+  zego_express_engine: ^3.22.0
+  zego_uikit_signaling_plugin: ^2.8.17
+
+  # Advanced animations
+  flutter_animate: ^4.5.2
+
+  # Scrolling text widget
+  text_scroll: ^0.2.0
+
+  # WebView integration
+  webview_flutter: ^4.13.0
+  flutter_inappwebview: ^6.0.0
+
+  # Query audio files
+  on_audio_query_forked: ^2.9.1
+
+  # Blurred background container
+  blurrycontainer: ^2.1.0
+
+  # Ripple effect
+  awesome_ripple_animation: ^2.0.0
+
+  # Draggable floating widget
+  draggable_float_widget: ^0.1.0
+
+  # Carousel slider
+  carousel_slider: ^5.0.0
+
+  # Path provider for local storage
+  path_provider: ^2.1.4
+
+  # OTP/PIN input
+  pinput: ^5.0.0
+
+  # Audio waveform visualizer
+  audio_waveforms: ^1.1.1
+
+  # Persian (Shamsi) date
+  shamsi_date: ^1.0.2
+
+  # Play SVGA animations
+  svgaplayer_plus: ^2.3.1
+
+  # Encryption/decryption
+  encrypt: ^5.0.3
+
+  # Image cropper
+  image_cropper: ^9.0.0
+
+  # Launch URLs
+  url_launcher: ^6.3.1
+
+  # Firebase messaging (push notifications)
+  firebase_messaging: ^16.0.1
+
+  # Floating UI elements
+  floating: ^6.0.0
+
+  # Keep screen awake
+  wakelock_plus: ^1.2.8
+
+  # YouTube API + Player
+  youtube_api: ^1.0.4
+  youtube_player_iframe: ^5.0.0
+
+  # Skeleton loading
+  skeletonizer: ^2.1.0+1
+
+  # Page indicators
+  smooth_page_indicator: ^1.2.0+3
+
+  # Deep links / app links
+  app_links: ^6.4.1
+
+  # In-app purchases
+  in_app_purchase: ^3.2.3
+
+  # Detect file MIME type
+  mime: ^1.0.0
+
+  # Video processing with ffmpeg
+  ffmpeg_kit_flutter_new: ^3.2.0
+
+  # Loading animations
+  loading_animation_widget: ^1.3.0
+
+  # Render HTML as Flutter widgets
+  flutter_widget_from_html: ^0.15.3
+
+  # Alpha video player
+  alpha_player_plugin:
+    path: ./plugins/alpha_player_plugin
+
+  # Check internet connectivity
+  connectivity_plus: ^6.1.3
+
+  # Video compression
+  video_compress: ^3.1.0
+
+  # Vap2 video effects
+  flutter_vap2: ^2.0.1
+
+  # Firebase Cloud Firestore
+  cloud_firestore: ^6.0.1
+
+  # Charts and graphs
+  fl_chart: ^0.70.2
+
+  # Syncfusion DataGrid
+  syncfusion_flutter_datagrid: ^25.1.4
+
+  # Image compression
+  flutter_image_compress: ^2.4.0
+
+  # HTTP requests
+  http: ^0.13.0
+
+  # Android intents
+  android_intent_plus: ^6.0.0
+
+  # Cached network images
+  cached_network_image: ^3.4.1
+  device_info_plus: ^11.3.0
+  scrollable_positioned_list: ^0.3.8
+  # Firebase Analytics
+  firebase_analytics: any
+
+  # Swipeable cards
+  flutter_card_swiper: ^7.0.2
+
+  # Logging library
+  flutter_logs: ^2.2.1
+  phone_state: ^2.1.1
+  zego_effects_plugin: ^2.2.5
+  flutter_media_metadata:
+    path: ./plugins/flutter_media_metadata
+
+  # Firebase performance monitoring
+  firebase_performance: ^0.11.1
+
+  # Pretty logger for Dio requests
+  firebase_performance_dio: ^0.7.1
+  firebase_crashlytics: ^5.0.2
+  firebase_auth: any
+  visibility_detector: ^0.4.0+2
+  ipapi: ^2.0.1
+  webview_flutter_wkwebview: ^3.23.3
+
+dependency_overrides:
+  # Force specific versions to fix conflicts
+  uuid: ^3.0.0
+  dio: ^4.0.4
+  dio_smart_retry: ^1.4.0
+  audioplayers: ^6.4.0
+  http: ^1.2.2
+  file: ^7.0.0
+  chewie: ^1.10.0
+  readmore: ^3.0.0
+  intl: ^0.20.2
+  sqflite: ^2.4.2
+
+dev_dependencies:
+  # Code generation (Hive, JSON, etc.)
+  build_runner: ^2.4.9
+  hive_generator: ^2.0.1
+
+  # Unit testing
+  flutter_test:
+    sdk: flutter
+
+  # Linting rules
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true # Enable Material icons
+
+  assets:
+    - assets/images/
+    - assets/videos/
+    - assets/icons/
+    - assets/lottie/
+    - assets/beautyIcons/
+
+  fonts:
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/NotoSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSans-Light.ttf
+          weight: 300
+        - asset: assets/fonts/NotoSans-ExtraLight.ttf
+          weight: 200
+
+    - family: SegoeUI
+      fonts:
+        - asset: assets/fonts/SegoeUI-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/SegoeUI-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/SegoeUI-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/SegoeUI-Light.ttf
+          weight: 300
+
+    - family: BungeeSpice
+      fonts:
+        - asset: assets/fonts/BungeeSpice-Regular.ttf
+          weight: 400
+
+# Splash screen configuration
+flutter_native_splash:
+  color: "#ffffff"
+  image: assets/images/logo.png
+  color_dark: "#ffffff"
+  image_dark: assets/images/logo.png
+  android_12:
+    image: assets/images/logo.png
+    color: "#ffffff"
+    image_dark: assets/images/logo.png
+    color_dark: "#ffffff"
+    fullscreen: false
+  android_gravity: center
